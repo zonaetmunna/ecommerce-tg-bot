@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import { Minus, Plus, Trash2, ShoppingCart } from 'lucide-react';
+import { Minus, Plus, Trash2, ShoppingCart, PackageOpen } from 'lucide-react';
 import { Page } from '@/components/Page';
 import { Button } from '@/components/ui/button';
 import { Screen, BottomBar, EmptyState } from '@/components/shop/kit';
@@ -30,6 +30,13 @@ export function CartPage() {
         <h1 className="pt-1 text-xl font-bold">Cart</h1>
         {items.map((i) => (
           <div key={i.productId} className="flex items-center gap-3 rounded-2xl border border-border bg-card p-3">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-secondary">
+              {i.image ? (
+                <img src={i.image} alt="" className="h-full w-full object-cover" />
+              ) : (
+                <PackageOpen size={18} className="text-muted-foreground" />
+              )}
+            </div>
             <div className="min-w-0 flex-1">
               <div className="truncate font-medium">{i.title}</div>
               <div className="text-sm text-muted-foreground">{formatUsd(i.price)}</div>
