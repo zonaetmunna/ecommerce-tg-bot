@@ -1,21 +1,25 @@
-# Zonaet — Telegram Mini App E-commerce (Digital Goods · TON)
+# ecommerce-tg-bot
 
-A Telegram Mini App shop for **digital goods** with **TON payments**, built as a pnpm monorepo.
+**Zonaet** — a Telegram Mini App shop for **digital goods** with **TON payments**, built as a pnpm monorepo.
 
-📄 **Full feature spec:** [`docs/MVP.md`](docs/MVP.md)
+📄 **Feature spec:** [`docs/MVP.md`](docs/MVP.md)
 📘 **Development guide:** [`docs/development.md`](docs/development.md)
+🚀 **Deployment guide:** [`docs/deploy.md`](docs/deploy.md)
 
 ## Structure
 
 ```
 apps/
-  miniapp/   Customer Mini App   (React + Vite + @telegram-apps/sdk-react + shadcn/ui)
-  admin/     Admin panel         (React + Vite + shadcn/ui)
+  miniapp/   Customer Mini App   (React + Vite + @telegram-apps/sdk-react + Tailwind)
+  admin/     Admin panel         (React + Vite + Tailwind + TanStack Query)
   api/       Backend REST API    (Node + Express + MongoDB/Mongoose)
-  bot/       Telegram bot        (Node + grammY)
+             ↳ the Telegram bot (grammY) runs IN-PROCESS here:
+               webhook in production, long-polling in local dev
 packages/
-  shared/    Shared TS types + Zod schemas (single source of truth for data model)
+  shared/    @ecommerce-tg-bot/shared — Zod schemas + TS types (single source of truth)
 ```
+
+> The bot is part of `apps/api` (one service), so it deploys free on a single Render instance.
 
 ## Quick start
 
@@ -24,25 +28,31 @@ packages/
 pnpm install
 
 # 2. copy env templates and fill them in
-cp apps/api/.env.example  apps/api/.env
-cp apps/bot/.env.example  apps/bot/.env
-cp apps/admin/.env.example apps/admin/.env
-cp apps/miniapp/.env.example apps/miniapp/.env   # if present
+cp apps/api/.env.example     apps/api/.env
+cp apps/admin/.env.example   apps/admin/.env
+cp apps/miniapp/.env.example apps/miniapp/.env
 
-# 3. build shared package (types) first
+# 3. build the shared types package first
 pnpm build:shared
 
-# 4. seed the database (demo admin + products)
-pnpm seed
+# 4. seed the database (demo admin + categories + products + stock)
+pnpm seed          # admin login: admin@ecommerce-tg-bot.local / admin12345
 
-# 5. run everything (or use dev:api / dev:bot / dev:miniapp / dev:admin)
-pnpm dev
+# 5. run (all in parallel, or individually)
+pnpm dev           # or: dev:api / dev:miniapp / dev:admin
 ```
 
-## What you need to provide
-- `BOT_TOKEN` from [@BotFather](https://t.me/BotFather)
-- A Mini App URL registered in BotFather (menu button / `/newapp`)
-- Shop `TON_WALLET_ADDRESS` + a TON API key
-- `MONGODB_URI` (local Mongo or Atlas)
+Ports: API `4000` · miniapp `5173` · admin `5174`.
 
-See each app's `.env.example` for the full list.
+## What you provide (env)
+
+- `BOT_TOKEN` from [@BotFather](https://t.me/BotFather) (also verifies Mini App initData)
+- `MONGODB_URI` — local Mongo or MongoDB Atlas
+- `MINIAPP_URL` — public HTTPS URL of the mini app (for the bot's "Open Shop" button)
+- `TON_WALLET_ADDRESS` + `TON_API_KEY` (testnet or mainnet) for payments
+
+See each app's `.env.example` for the full list. Secrets live only in `.env` files (git-ignored).
+
+## Deploy (free)
+
+Frontends → **Vercel**, backend (API + bot) → **Render** (one service), database → **MongoDB Atlas**. No card, no domain required. Full click-by-click in [`docs/deploy.md`](docs/deploy.md).
