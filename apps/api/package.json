@@ -1,19 +1,19 @@
 {
-  "name": "@zonaet/api",
+  "name": "@ecommerce-tg-bot/api",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "main": "dist/server.js",
   "scripts": {
     "dev": "tsx watch src/server.ts",
-    "build": "pnpm --filter @zonaet/shared build && tsc -p tsconfig.json",
+    "build": "pnpm --filter @ecommerce-tg-bot/shared build && tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "seed": "tsx src/seed.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint src --ext .ts"
   },
   "dependencies": {
-    "@zonaet/shared": "workspace:*",
+    "@ecommerce-tg-bot/shared": "workspace:*",
     "bcryptjs": "^2.4.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.7",

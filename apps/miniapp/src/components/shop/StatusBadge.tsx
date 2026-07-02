@@ -1,4 +1,4 @@
-import type { OrderStatus } from '@zonaet/shared';
+import type { OrderStatus } from '@ecommerce-tg-bot/shared';
 
 const LABELS: Record<OrderStatus, { text: string; cls: string }> = {
   pending_payment: { text: 'Awaiting payment', cls: 'bg-amber-500/15 text-amber-700 dark:text-amber-300' },

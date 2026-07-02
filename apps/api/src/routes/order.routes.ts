@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { Types } from 'mongoose';
-import { createOrderSchema, DEFAULTS, ORDER_STATUSES } from '@zonaet/shared';
+import { createOrderSchema, DEFAULTS, ORDER_STATUSES } from '@ecommerce-tg-bot/shared';
 import { ProductModel, OrderModel, UserModel } from '../models/index.js';
 import { validate } from '../middleware/validate.js';
 import { asyncHandler } from '../utils/asyncHandler.js';

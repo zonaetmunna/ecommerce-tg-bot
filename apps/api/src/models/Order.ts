@@ -6,7 +6,7 @@ import {
   type OrderStatus,
   type PaymentMethod,
   type Currency,
-} from '@zonaet/shared';
+} from '@ecommerce-tg-bot/shared';
 import { baseSchemaOptions } from './_transform.js';
 
 export interface IOrderItem {

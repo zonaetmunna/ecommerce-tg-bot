@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { DEFAULTS } from '@zonaet/shared';
+import { DEFAULTS } from '@ecommerce-tg-bot/shared';
 
 export interface CartItem {
   productId: string;
@@ -53,6 +53,6 @@ export const useCart = create<CartState>()(
       count: () => get().items.reduce((n, i) => n + i.qty, 0),
       subtotal: () => get().items.reduce((sum, i) => sum + i.price * i.qty, 0),
     }),
-    { name: 'zonaet_cart' },
+    { name: 'ecommerce-tg-bot_cart' },
   ),
 );

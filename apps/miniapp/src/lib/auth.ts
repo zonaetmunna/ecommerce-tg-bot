@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
 import { retrieveLaunchParams } from '@telegram-apps/sdk-react';
-import type { AuthResponse, User } from '@zonaet/shared';
+import type { AuthResponse, User } from '@ecommerce-tg-bot/shared';
 import { api, getToken, setToken } from './api';
 
-const USER_KEY = 'zonaet_user';
+const USER_KEY = 'ecommerce-tg-bot_user';
 
 export function getStoredUser(): User | null {
   const raw = localStorage.getItem(USER_KEY);

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { broadcastSchema } from '@zonaet/shared';
+import { broadcastSchema } from '@ecommerce-tg-bot/shared';
 import { UserModel, OrderModel, ProductModel } from '../models/index.js';
 import { validate } from '../middleware/validate.js';
 import { asyncHandler } from '../utils/asyncHandler.js';

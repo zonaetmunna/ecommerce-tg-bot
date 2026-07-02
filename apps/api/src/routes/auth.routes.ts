@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { telegramLoginSchema, adminLoginSchema } from '@zonaet/shared';
+import { telegramLoginSchema, adminLoginSchema } from '@ecommerce-tg-bot/shared';
 import { UserModel, AdminUserModel } from '../models/index.js';
 import { validate } from '../middleware/validate.js';
 import { asyncHandler } from '../utils/asyncHandler.js';

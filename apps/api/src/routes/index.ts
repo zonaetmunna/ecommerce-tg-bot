@@ -9,7 +9,7 @@ import { adminRouter } from './admin.routes.js';
 
 export const apiRouter = Router();
 
-apiRouter.get('/health', (_req, res) => res.json({ ok: true, service: 'zonaet-api' }));
+apiRouter.get('/health', (_req, res) => res.json({ ok: true, service: 'ecommerce-tg-bot-api' }));
 apiRouter.use('/auth', authRouter);
 apiRouter.use('/categories', categoryRouter);
 apiRouter.use('/products', productRouter);

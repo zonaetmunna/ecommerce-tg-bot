@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { createCategorySchema, updateCategorySchema } from '@zonaet/shared';
+import { createCategorySchema, updateCategorySchema } from '@ecommerce-tg-bot/shared';
 import { CategoryModel } from '../models/index.js';
 import { validate } from '../middleware/validate.js';
 import { asyncHandler } from '../utils/asyncHandler.js';

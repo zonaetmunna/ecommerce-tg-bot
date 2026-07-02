@@ -1,4 +1,4 @@
-import type { BotNotifyEvent } from '@zonaet/shared';
+import type { BotNotifyEvent } from '@ecommerce-tg-bot/shared';
 import { logger } from '../config/logger.js';
 import { handleNotify } from '../bot/notify.js';
 

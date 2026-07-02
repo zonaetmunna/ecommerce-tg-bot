@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { Paginated, User } from '@zonaet/shared';
+import type { Paginated, User } from '@ecommerce-tg-bot/shared';
 import { api } from '@/lib/api';
 import { Badge, Button, Card } from '@/components/ui';
 

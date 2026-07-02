@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { Types, type HydratedDocument } from 'mongoose';
-import { createProductSchema, updateProductSchema } from '@zonaet/shared';
+import { createProductSchema, updateProductSchema } from '@ecommerce-tg-bot/shared';
 import { ProductModel, StockItemModel } from '../models/index.js';
 import type { IProduct } from '../models/Product.js';
 import { validate } from '../middleware/validate.js';

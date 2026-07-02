@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { Category } from '@zonaet/shared';
+import type { Category } from '@ecommerce-tg-bot/shared';
 import { Trash2 } from 'lucide-react';
 import { api } from '@/lib/api';
 import { Button, Card, Input } from '@/components/ui';

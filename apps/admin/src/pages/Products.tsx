@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { Category, Paginated, Product } from '@zonaet/shared';
+import type { Category, Paginated, Product } from '@ecommerce-tg-bot/shared';
 import { api } from '@/lib/api';
 import { Badge, Button, Card, Input } from '@/components/ui';
 

@@ -10,12 +10,12 @@ importers:
 
   apps/admin:
     dependencies:
+      '@ecommerce-tg-bot/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@tanstack/react-query':
         specifier: ^5.62.11
         version: 5.101.2(react@18.3.1)
-      '@zonaet/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -68,7 +68,7 @@ importers:
 
   apps/api:
     dependencies:
-      '@zonaet/shared':
+      '@ecommerce-tg-bot/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       bcryptjs:
@@ -120,6 +120,9 @@ importers:
 
   apps/miniapp:
     dependencies:
+      '@ecommerce-tg-bot/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
       '@hookform/resolvers':
         specifier: ^3.9.1
         version: 3.10.0(react-hook-form@7.80.0(react@18.3.1))
@@ -198,9 +201,6 @@ importers:
       '@tonconnect/ui-react':
         specifier: ^2.0.9
         version: 2.4.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@zonaet/shared':
-        specifier: workspace:*
-        version: link:../../packages/shared
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1

@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import type { AdminUser, AuthResponse } from '@zonaet/shared';
+import type { AdminUser, AuthResponse } from '@ecommerce-tg-bot/shared';
 import { api, setToken } from '@/lib/api';
 import { Button, Card, Input } from '@/components/ui';
 
 export function LoginPage() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('admin@zonaet.local');
+  const [email, setEmail] = useState('admin@ecommerce-tg-bot.local');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);

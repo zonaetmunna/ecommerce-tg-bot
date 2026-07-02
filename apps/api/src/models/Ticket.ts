@@ -4,7 +4,7 @@ import {
   TICKET_SENDERS,
   type TicketStatus,
   type TicketSender,
-} from '@zonaet/shared';
+} from '@ecommerce-tg-bot/shared';
 import { baseSchemaOptions } from './_transform.js';
 
 export interface ITicketMessage {

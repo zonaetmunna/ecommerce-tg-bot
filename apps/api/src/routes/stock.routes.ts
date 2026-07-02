@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { addStockSchema } from '@zonaet/shared';
+import { addStockSchema } from '@ecommerce-tg-bot/shared';
 import { ProductModel, StockItemModel } from '../models/index.js';
 import { validate } from '../middleware/validate.js';
 import { asyncHandler } from '../utils/asyncHandler.js';

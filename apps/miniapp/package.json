@@ -1,11 +1,11 @@
 {
-  "name": "@zonaet/miniapp",
+  "name": "@ecommerce-tg-bot/miniapp",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "pnpm --filter @zonaet/shared build && tsc -b && vite build",
+    "build": "pnpm --filter @ecommerce-tg-bot/shared build && tsc -b && vite build",
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "preview": "vite preview"
@@ -21,7 +21,7 @@
     ]
   },
   "dependencies": {
-    "@zonaet/shared": "workspace:*",
+    "@ecommerce-tg-bot/shared": "workspace:*",
     "@hookform/resolvers": "^3.9.1",
     "@radix-ui/react-accordion": "^1.2.2",
     "@radix-ui/react-aspect-ratio": "^1.1.1",

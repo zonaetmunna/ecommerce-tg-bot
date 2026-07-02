@@ -1,5 +1,5 @@
 {
-  "name": "zonaet",
+  "name": "ecommerce-tg-bot",
   "version": "0.1.0",
   "private": true,
   "description": "Zonaet — Telegram Mini App e-commerce for digital goods (TON payments)",
@@ -10,12 +10,12 @@
   },
   "scripts": {
     "dev": "pnpm --parallel -r dev",
-    "dev:api": "pnpm --filter @zonaet/api dev",
-    "dev:miniapp": "pnpm --filter @zonaet/miniapp dev",
-    "dev:admin": "pnpm --filter @zonaet/admin dev",
+    "dev:api": "pnpm --filter @ecommerce-tg-bot/api dev",
+    "dev:miniapp": "pnpm --filter @ecommerce-tg-bot/miniapp dev",
+    "dev:admin": "pnpm --filter @ecommerce-tg-bot/admin dev",
     "build": "pnpm -r build",
-    "build:shared": "pnpm --filter @zonaet/shared build",
-    "seed": "pnpm --filter @zonaet/api seed",
+    "build:shared": "pnpm --filter @ecommerce-tg-bot/shared build",
+    "seed": "pnpm --filter @ecommerce-tg-bot/api seed",
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck"
   },

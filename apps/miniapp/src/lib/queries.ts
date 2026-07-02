@@ -7,7 +7,7 @@ import type {
   Paginated,
   Product,
   Ticket,
-} from '@zonaet/shared';
+} from '@ecommerce-tg-bot/shared';
 import { api } from './api';
 
 export function useCategories() {

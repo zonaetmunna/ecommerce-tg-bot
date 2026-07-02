@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { QRCodeSVG } from 'qrcode.react';
 import { Copy, Check, Wallet } from 'lucide-react';
-import type { Order } from '@zonaet/shared';
+import type { Order } from '@ecommerce-tg-bot/shared';
 import { Page } from '@/components/Page';
 import { Button } from '@/components/ui/button';
 import { Screen, BottomBar, Alert } from '@/components/shop/kit';

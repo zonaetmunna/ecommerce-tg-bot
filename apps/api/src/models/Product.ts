@@ -1,5 +1,5 @@
 import { Schema, model, Types } from 'mongoose';
-import { CURRENCIES, type Currency } from '@zonaet/shared';
+import { CURRENCIES, type Currency } from '@ecommerce-tg-bot/shared';
 import { baseSchemaOptions } from './_transform.js';
 
 export interface IProduct {

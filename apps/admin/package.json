@@ -1,17 +1,17 @@
 {
-  "name": "@zonaet/admin",
+  "name": "@ecommerce-tg-bot/admin",
   "private": true,
   "version": "0.1.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port 5174",
-    "build": "pnpm --filter @zonaet/shared build && tsc -b && vite build",
+    "build": "pnpm --filter @ecommerce-tg-bot/shared build && tsc -b && vite build",
     "typecheck": "tsc -b",
     "preview": "vite preview",
     "lint": "eslint src --ext .ts,.tsx"
   },
   "dependencies": {
-    "@zonaet/shared": "workspace:*",
+    "@ecommerce-tg-bot/shared": "workspace:*",
     "@tanstack/react-query": "^5.62.11",
     "clsx": "^2.1.1",
     "lucide-react": "^0.469.0",

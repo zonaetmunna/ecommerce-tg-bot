@@ -1,6 +1,6 @@
 import { Schema, model, Model } from 'mongoose';
 import bcrypt from 'bcryptjs';
-import { ADMIN_ROLES, type AdminRole } from '@zonaet/shared';
+import { ADMIN_ROLES, type AdminRole } from '@ecommerce-tg-bot/shared';
 import { baseSchemaOptions } from './_transform.js';
 
 export interface IAdminUser {

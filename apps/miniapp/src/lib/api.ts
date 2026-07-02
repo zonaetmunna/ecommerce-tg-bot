@@ -1,5 +1,5 @@
 const BASE = import.meta.env.VITE_API_URL ?? 'http://localhost:4000/api';
-const TOKEN_KEY = 'zonaet_token';
+const TOKEN_KEY = 'ecommerce-tg-bot_token';
 
 export function getToken(): string | null {
   return localStorage.getItem(TOKEN_KEY);

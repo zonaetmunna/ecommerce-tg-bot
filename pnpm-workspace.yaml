@@ -1,5 +1,6 @@
 packages:
   - 'apps/*'
+  - '!apps/bot'
   - 'packages/*'
 allowBuilds:
   '@swc/core': true

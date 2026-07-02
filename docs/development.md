@@ -55,16 +55,16 @@ ecommerce-tg-bot/
 │   ├── api/         REST API           — Node + Express + Mongoose (MongoDB)
 │   └── bot/         Telegram bot       — grammY  (+ a small notify HTTP server)
 ├── packages/
-│   └── shared/      @zonaet/shared     — Zod schemas + TS types + BotNotifyEvent (one source of truth)
+│   └── shared/      @ecommerce-tg-bot/shared     — Zod schemas + TS types + BotNotifyEvent (one source of truth)
 ├── docs/MVP.md      Feature list / spec
 ├── development.md   This file
 ├── package.json     Workspace scripts
 └── pnpm-workspace.yaml
 ```
 
-Package names: `@zonaet/api`, `@zonaet/bot`, `@zonaet/miniapp`, `@zonaet/admin`, `@zonaet/shared`.
+Package names: `@ecommerce-tg-bot/api`, `@ecommerce-tg-bot/bot`, `@ecommerce-tg-bot/miniapp`, `@ecommerce-tg-bot/admin`, `@ecommerce-tg-bot/shared`.
 
-> **Rule:** all cross‑app types live in `@zonaet/shared` so the bot, API, admin, and mini app never drift. **Build it before typechecking others** (`pnpm build:shared`).
+> **Rule:** all cross‑app types live in `@ecommerce-tg-bot/shared` so the bot, API, admin, and mini app never drift. **Build it before typechecking others** (`pnpm build:shared`).
 
 ---
 
@@ -125,7 +125,7 @@ cp apps/bot/.env.example     apps/bot/.env
 cp apps/admin/.env.example   apps/admin/.env
 cp apps/miniapp/.env.example apps/miniapp/.env
 
-pnpm build:shared            # build @zonaet/shared first
+pnpm build:shared            # build @ecommerce-tg-bot/shared first
 pnpm seed                    # demo admin + categories + products + stock
 ```
 
@@ -194,7 +194,7 @@ Set up during development on this machine:
 
 ## 11. Seed data & credentials
 `pnpm seed` creates:
-- **Admin:** `admin@zonaet.local` / `admin12345` (change via `apps/api/.env`)
+- **Admin:** `admin@ecommerce-tg-bot.local` / `admin12345` (change via `apps/api/.env`)
 - **Categories:** Accounts, Gift Cards, Software Keys
 - **Products:** 4 demo products, each with stock items
 
@@ -239,7 +239,7 @@ Base URL: `/api`. Customer routes need a customer JWT (`Authorization: Bearer �
 - `POST /admin/broadcast` — DM all users via the bot
 
 **Health**
-- `GET /health` → `{ ok: true, service: 'zonaet-api' }`
+- `GET /health` → `{ ok: true, service: 'ecommerce-tg-bot-api' }`
 
 ---
 
@@ -281,21 +281,35 @@ The Mini App needs a public **HTTPS** URL. For quick testing we use a **cloudfla
 ```bash
 cloudflared tunnel --url http://localhost:5173
 ```
-It prints a `https://<random>.trycloudflare.com` URL. Put that in `apps/bot/.env` → `MINIAPP_URL`, restart the bot. The mini app calls `/api`, which Vite proxies to the local API — so one tunnel covers both.
+It prints a `https://<random>.trycloudflare.com` URL. Put that in `apps/api/.env` → `MINIAPP_URL`, restart the API. The mini app calls `/api`, which Vite proxies to the local API — so one tunnel covers both.
 
 ⚠️ Quick‑tunnel URLs change each run. For a stable URL use a **named Cloudflare tunnel** (needs a Cloudflare account + a domain) or deploy.
 
 ---
 
-## 17. Deployment (production)
-Minimum public surface: **mini app** (HTTPS), **API** (HTTPS), **admin** (HTTPS). The **bot** needs no public URL (long polling). **MongoDB** must move to a hosted DB.
+## 17. Deployment (production) — all free, no card, no domain
+The **bot runs inside the API** (webhook in production), so the whole backend is **one service**. Full click‑by‑click steps live in [`deploy.md`](deploy.md); this is the summary.
 
-Recommended free‑tier stack:
-- **Frontends (miniapp + admin):** static build (`pnpm --filter @zonaet/miniapp build`) → **Vercel / Cloudflare Pages / Netlify**. Register the miniapp URL in BotFather.
-- **API + bot:** Node hosts — **Render / Railway / Fly.io** (or a VPS with **nginx + pm2/systemd**).
-- **Database:** **MongoDB Atlas** (free tier).
+**Free stack**
+| Part | Host | Notes |
+|------|------|-------|
+| Frontends (miniapp + admin) | **Vercel** | 2 projects from the **same** repo; Root Directories `apps/miniapp` and `apps/admin` (each has its own `vercel.json`) |
+| Backend (API + bot) | **Render** free web service | one service via `render.yaml` (`rootDir: apps/api`); bot uses **webhook** via Render's auto `RENDER_EXTERNAL_URL` |
+| Database | **MongoDB Atlas** M0 | **Network Access → `0.0.0.0/0`** so Render can connect |
+| Keep‑alive | **cron-job.org** | ping `…/api/health` every ~10 min so the free service doesn't sleep |
 
-Production notes: set `NODE_ENV=production`, real `CORS_ORIGINS`, set `VITE_API_URL` to the deployed API, and point `MINIAPP_URL` at the deployed mini app. On a VPS, nginx reverse‑proxies `/` → static build and `/api` → the Node API.
+**Order & wiring**
+1. **Atlas** — create cluster + DB user, allow `0.0.0.0/0`, copy the URI → `MONGODB_URI` (append db name `ecommerce-tg-bot`).
+2. **Render → Blueprint** (reads `render.yaml`) → fill the secret env vars (`MONGODB_URI`, `JWT_SECRET`, `BOT_TOKEN`, `BOT_WEBHOOK_SECRET`, `MINIAPP_URL`, `CORS_ORIGINS`, `TON_*`, `ADMIN_*`). Build uses Render's **built‑in pnpm**; start is `node dist/server.js`. → get `https://…onrender.com`. On boot it connects to Atlas and **sets the Telegram webhook** automatically.
+3. **Vercel** — import the repo twice (Root Dirs `apps/miniapp` + `apps/admin`) → set `VITE_API_URL = https://…onrender.com/api` → deploy.
+4. **BotFather** — Menu Button → the miniapp Vercel URL. Also set `MINIAPP_URL` + `CORS_ORIGINS` (Render) to the Vercel URLs.
+5. **Keep‑alive** cron on `…/api/health`.
+
+**Render build gotchas (already handled in `render.yaml`):** the system dir is read‑only, so **don't `npm i -g`** — use Render's built‑in pnpm; and prefix install with `NODE_ENV=development` so dev‑deps (TypeScript) install for the build.
+
+**CI/CD:** `.github/workflows/ci.yml` runs install → build shared → typecheck → build on every push. Vercel + Render **auto‑deploy** on push to `main`.
+
+**Alternative (own server):** a VPS with **nginx** (serves both static frontends + reverse‑proxies `/api`) + **pm2/systemd** for the API. Same‑origin, no CORS needed. Needs a domain for HTTPS.
 
 ---
 

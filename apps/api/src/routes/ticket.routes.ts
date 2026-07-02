@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { createTicketSchema, replyTicketSchema } from '@zonaet/shared';
+import { createTicketSchema, replyTicketSchema } from '@ecommerce-tg-bot/shared';
 import { TicketModel, UserModel } from '../models/index.js';
 import { validate } from '../middleware/validate.js';
 import { asyncHandler } from '../utils/asyncHandler.js';

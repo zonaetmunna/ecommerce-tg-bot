@@ -1,5 +1,5 @@
 import { Schema, model, Types } from 'mongoose';
-import { STOCK_ITEM_STATUSES, type StockItemStatus } from '@zonaet/shared';
+import { STOCK_ITEM_STATUSES, type StockItemStatus } from '@ecommerce-tg-bot/shared';
 import { baseSchemaOptions } from './_transform.js';
 
 export interface IStockItem {

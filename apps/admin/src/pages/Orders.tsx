@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import type { Order, OrderStatus, Paginated } from '@zonaet/shared';
-import { ORDER_STATUSES } from '@zonaet/shared';
+import type { Order, OrderStatus, Paginated } from '@ecommerce-tg-bot/shared';
+import { ORDER_STATUSES } from '@ecommerce-tg-bot/shared';
 import { api } from '@/lib/api';
 import { Badge, Card } from '@/components/ui';
 
