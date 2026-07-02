@@ -3,6 +3,7 @@ import cors from 'cors';
 import { env, isProd } from './config/env.js';
 import { apiRouter } from './routes/index.js';
 import { notFound, errorHandler } from './middleware/error.js';
+import { mountWebhook } from './bot/setup.js';
 
 export function createApp() {
   const app = express();
@@ -23,6 +24,9 @@ export function createApp() {
     ),
   );
   app.use(express.json({ limit: '1mb' }));
+
+  // Telegram bot webhook (production only; no-op in local long-polling dev)
+  mountWebhook(app);
 
   app.use('/api', apiRouter);
 

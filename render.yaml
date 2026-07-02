@@ -1,0 +1,43 @@
+# Render Blueprint — deploys the backend (API + in-process Telegram bot) as ONE free web service.
+# In Render: New → Blueprint → connect this repo → fill the env vars marked `sync: false`.
+services:
+  - type: web
+    name: ecommerce-tg-bot-api
+    runtime: node
+    plan: free
+    region: oregon
+    rootDir: apps/api
+    buildCommand: corepack enable && pnpm install --no-frozen-lockfile && pnpm build
+    startCommand: pnpm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # RENDER_EXTERNAL_URL is injected by Render automatically → enables bot webhook mode.
+      - key: MONGODB_URI
+        sync: false # paste your Atlas URI
+      - key: JWT_SECRET
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: BOT_WEBHOOK_SECRET
+        sync: false # any random string
+      - key: MINIAPP_URL
+        sync: false # your mini app Vercel URL
+      - key: CORS_ORIGINS
+        sync: false # your Vercel URLs, comma-separated
+      - key: TON_WALLET_ADDRESS
+        sync: false
+      - key: TON_API_BASE
+        value: https://testnet.toncenter.com/api/v2
+      - key: TON_API_KEY
+        sync: false
+      - key: TON_USD_RATE
+        value: "5"
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_NAME
+        value: Owner

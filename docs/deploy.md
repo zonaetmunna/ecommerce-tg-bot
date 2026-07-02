@@ -61,14 +61,37 @@ Once you have the mini app's Vercel URL:
 
 ---
 
-## Part 3 — Backend on Render *(next step, separate)*
-The backend needs one small change first: **merge the bot into the API (webhook mode)** so it's a single free service. After that:
-1. **MongoDB Atlas:** create a free M0 cluster → get the connection string → it becomes `MONGODB_URI`.
-2. **Render:** New → **Web Service** → import the repo → Root Directory `apps/api` → add env vars (`MONGODB_URI`, `JWT_SECRET`, `BOT_TOKEN`, `TON_*`, etc.) → deploy → get `https://ecommerce-tg-bot-api.onrender.com`.
-3. **Keep‑alive:** add a free cron at <https://cron-job.org> pinging `https://ecommerce-tg-bot-api.onrender.com/api/health` every ~10 min.
-4. Set the bot **webhook** to the Render URL, and set `VITE_API_URL` on both Vercel projects to `https://ecommerce-tg-bot-api.onrender.com/api` → redeploy the frontends.
+## Part 3 — Backend on Render (API + bot, one free service)
+The bot now runs **inside the API** (webhook in production, long-polling locally), so it's a **single service**. A `render.yaml` blueprint is included.
 
-*(I'll prepare the webhook merge + exact Render settings when we get to this part.)*
+### 1. MongoDB Atlas
+Free M0 cluster → **Database Access** (a user + password) → **Network Access → `0.0.0.0/0`** → copy the connection string → that's `MONGODB_URI` (append the db name `ecommerce-tg-bot`).
+
+### 2. Deploy to Render (Blueprint — easiest)
+1. Render → **New → Blueprint** → connect the `ecommerce-tg-bot` repo (it reads `render.yaml`)
+2. Render creates the service **`ecommerce-tg-bot-api`** (rootDir `apps/api`, build `pnpm build`, start `pnpm start`)
+3. Fill the env vars marked *"sync: false"*:
+   - `MONGODB_URI` = your Atlas URI
+   - `JWT_SECRET`, `BOT_TOKEN`, `TON_WALLET_ADDRESS`, `TON_API_KEY` = your values
+   - `BOT_WEBHOOK_SECRET` = any random string
+   - `MINIAPP_URL` = your mini app Vercel URL
+   - `CORS_ORIGINS` = your Vercel URLs, comma-separated (e.g. `https://ecommerce-tg-bot.vercel.app,https://ecommerce-tg-bot-admin.vercel.app`)
+   - `ADMIN_EMAIL` / `ADMIN_PASSWORD`
+4. **Deploy** → you get `https://ecommerce-tg-bot-api.onrender.com`
+5. On first boot the app auto-connects to Mongo and **sets the Telegram webhook** using Render's `RENDER_EXTERNAL_URL`.
+
+> *(Manual alternative: New → Web Service → repo → Root Directory `apps/api` → Build `pnpm install && pnpm build` → Start `pnpm start` → add the same env vars.)*
+
+### 3. Seed the cloud DB
+Once Atlas is set, seed it (locally, with the Atlas URI in `apps/api/.env`): `pnpm seed`.
+
+### 4. Keep it awake (free)
+Add a free cron at <https://cron-job.org> pinging `https://ecommerce-tg-bot-api.onrender.com/api/health` every ~10 min so the free service doesn't sleep.
+
+### 5. Wire the frontends
+- On **both** Vercel projects set `VITE_API_URL` = `https://ecommerce-tg-bot-api.onrender.com/api` → **Redeploy**.
+- **@BotFather** → Menu Button → set the mini app's Vercel URL.
+- The shop now works end-to-end. 🎉
 
 ---
 

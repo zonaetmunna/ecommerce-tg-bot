@@ -20,8 +20,14 @@ const envSchema = z.object({
     .default('false')
     .transform((v) => v === 'true'),
 
-  BOT_NOTIFY_URL: z.string().default(''),
-  BOT_NOTIFY_SECRET: z.string().default(''),
+  // Bot (runs in-process with the API)
+  MINIAPP_URL: z.string().default('https://example.com'),
+  ADMIN_CHAT_ID: z.string().optional(),
+  // Public base URL for webhook mode. WEBHOOK_URL, else Render's auto RENDER_EXTERNAL_URL.
+  // When one is set the bot uses webhooks; otherwise it long-polls (local dev).
+  WEBHOOK_URL: z.string().default(''),
+  RENDER_EXTERNAL_URL: z.string().default(''),
+  BOT_WEBHOOK_SECRET: z.string().default('zonaet-webhook-secret'),
 
   TON_WALLET_ADDRESS: z.string().default(''),
   TON_API_BASE: z.string().default('https://toncenter.com/api/v2'),

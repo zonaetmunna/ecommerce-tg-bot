@@ -1,35 +1,13 @@
-import express from 'express';
 import type { BotNotifyEvent } from '@zonaet/shared';
 import { bot, shopKeyboard } from './bot.js';
-import { config } from './config.js';
 
 /**
- * Small HTTP server the API calls to make the bot DM users on order/ticket
- * events (and broadcasts). Protected by a shared secret header.
+ * DM a user (or broadcast) in response to an order/ticket event.
+ * Called in-process by the API (see services/bot.service.ts).
  */
-export function createNotifyServer() {
-  const app = express();
-  app.use(express.json({ limit: '2mb' }));
+export async function handleNotify(event: BotNotifyEvent): Promise<void> {
+  if (!bot) return;
 
-  app.post('/notify', async (req, res) => {
-    if (req.header('x-bot-secret') !== config.BOT_NOTIFY_SECRET) {
-      return res.status(401).json({ error: 'unauthorized' });
-    }
-    const event = req.body as BotNotifyEvent;
-    try {
-      await handleEvent(event);
-      res.json({ ok: true });
-    } catch (err) {
-      console.error('notify handler failed', err);
-      res.status(500).json({ error: 'handler_failed' });
-    }
-  });
-
-  app.get('/health', (_req, res) => res.json({ ok: true, service: 'zonaet-bot-notify' }));
-  return app;
-}
-
-async function handleEvent(event: BotNotifyEvent): Promise<void> {
   switch (event.type) {
     case 'order_paid':
       await bot.api.sendMessage(event.telegramId, `✅ Payment received for order #${event.orderId}. Preparing delivery…`);
@@ -63,6 +41,7 @@ async function handleEvent(event: BotNotifyEvent): Promise<void> {
 
 /** Sequential send with a tiny delay to respect Telegram rate limits. */
 async function broadcast(recipients: number[], text: string): Promise<void> {
+  if (!bot) return;
   for (const id of recipients) {
     try {
       await bot.api.sendMessage(id, text);
