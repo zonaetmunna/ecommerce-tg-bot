@@ -14,6 +14,15 @@ services:
     startCommand: node dist/server.js
     healthCheckPath: /api/health
     autoDeploy: true
+    # Only redeploy the backend when backend/shared code changes — a frontend-only
+    # push won't trigger a Render rebuild.
+    buildFilter:
+      paths:
+        - apps/api/**
+        - packages/shared/**
+        - render.yaml
+        - pnpm-lock.yaml
+        - pnpm-workspace.yaml
     envVars:
       - key: NODE_ENV
         value: production
