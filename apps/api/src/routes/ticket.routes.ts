@@ -80,7 +80,8 @@ ticketRouter.post(
     await ticket.save();
 
     const user = await UserModel.findById(ticket.userId);
-    if (user) await notifyBot({ type: 'ticket_reply', telegramId: user.telegramId, ticketId: ticket.id, text });
+    if (user && user.notificationsEnabled !== false)
+      await notifyBot({ type: 'ticket_reply', telegramId: user.telegramId, ticketId: ticket.id, text });
 
     res.json(ticket.toJSON());
   }),

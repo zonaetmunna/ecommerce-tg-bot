@@ -1,11 +1,12 @@
 import { Router } from 'express';
-import { telegramLoginSchema, adminLoginSchema } from '@ecommerce-tg-bot/shared';
+import { telegramLoginSchema, adminLoginSchema, updateProfileSchema } from '@ecommerce-tg-bot/shared';
 import { UserModel, AdminUserModel } from '../models/index.js';
 import { validate } from '../middleware/validate.js';
 import { asyncHandler } from '../utils/asyncHandler.js';
 import { ApiError } from '../utils/ApiError.js';
 import { signToken } from '../utils/jwt.js';
 import { verifyInitData } from '../utils/telegram.js';
+import { telegramAuth } from '../middleware/auth.js';
 import { env } from '../config/env.js';
 
 export const authRouter = Router();
@@ -64,5 +65,30 @@ authRouter.post(
 
     const token = signToken({ kind: 'admin', adminId: admin.id, role: admin.role });
     res.json({ token, user: admin.toJSON() });
+  }),
+);
+
+/** GET /auth/me — current customer profile. */
+authRouter.get(
+  '/me',
+  telegramAuth,
+  asyncHandler(async (req, res) => {
+    const userId = req.auth!.kind === 'customer' ? req.auth!.userId : '';
+    const user = await UserModel.findById(userId);
+    if (!user) throw ApiError.notFound('User not found');
+    res.json(user.toJSON());
+  }),
+);
+
+/** PATCH /auth/me — customer updates own preferences (notifications, TON wallet). */
+authRouter.patch(
+  '/me',
+  telegramAuth,
+  validate(updateProfileSchema),
+  asyncHandler(async (req, res) => {
+    const userId = req.auth!.kind === 'customer' ? req.auth!.userId : '';
+    const user = await UserModel.findByIdAndUpdate(userId, req.body, { new: true });
+    if (!user) throw ApiError.notFound('User not found');
+    res.json(user.toJSON());
   }),
 );

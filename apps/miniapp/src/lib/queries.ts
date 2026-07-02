@@ -7,8 +7,27 @@ import type {
   Paginated,
   Product,
   Ticket,
+  UpdateProfileDto,
+  User,
 } from '@ecommerce-tg-bot/shared';
 import { api } from './api';
+import { setStoredUser } from './auth';
+
+/** Current customer profile (notifications, wallet, etc.). */
+export function useMe() {
+  return useQuery({ queryKey: ['me'], queryFn: () => api<User>('/auth/me') });
+}
+
+export function useUpdateProfile() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (dto: UpdateProfileDto) => api<User>('/auth/me', { method: 'PATCH', body: JSON.stringify(dto) }),
+    onSuccess: (u) => {
+      qc.setQueryData(['me'], u);
+      setStoredUser(u);
+    },
+  });
+}
 
 export function useCategories() {
   return useQuery({ queryKey: ['categories'], queryFn: () => api<Category[]>('/categories') });

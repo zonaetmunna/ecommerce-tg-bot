@@ -10,6 +10,7 @@ export interface IUser {
   languageCode?: string;
   isPremium: boolean;
   isBanned: boolean;
+  notificationsEnabled: boolean;
   tonWallet?: string;
   lastSeenAt?: Date;
   createdAt: Date;
@@ -26,6 +27,7 @@ const userSchema = new Schema<IUser>(
     languageCode: { type: String },
     isPremium: { type: Boolean, default: false },
     isBanned: { type: Boolean, default: false },
+    notificationsEnabled: { type: Boolean, default: true },
     tonWallet: { type: String },
     lastSeenAt: { type: Date },
   },

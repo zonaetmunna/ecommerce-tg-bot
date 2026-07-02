@@ -10,6 +10,10 @@ export function getStoredUser(): User | null {
   return raw ? (JSON.parse(raw) as User) : null;
 }
 
+export function setStoredUser(user: User): void {
+  localStorage.setItem(USER_KEY, JSON.stringify(user));
+}
+
 /**
  * Exchange the Telegram Mini App initData for a customer JWT.
  * The backend verifies the initData HMAC against the bot token.

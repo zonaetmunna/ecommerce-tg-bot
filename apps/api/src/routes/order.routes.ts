@@ -127,7 +127,7 @@ orderRouter.post(
     const payloads = await deliverOrder(order._id);
 
     const user = await UserModel.findById(userId);
-    if (user) {
+    if (user && user.notificationsEnabled !== false) {
       await notifyBot({ type: 'order_delivered', telegramId: user.telegramId, orderId: order.id, payloads });
     }
 
@@ -172,16 +172,19 @@ orderRouter.patch(
     if (status === 'delivered' || status === 'paid') {
       const payloads = await deliverOrder(order._id);
       const user = await UserModel.findById(order.userId);
-      if (user) await notifyBot({ type: 'order_paid', telegramId: user.telegramId, orderId: order.id });
-      if (user && payloads.length) {
-        await notifyBot({ type: 'order_delivered', telegramId: user.telegramId, orderId: order.id, payloads });
+      if (user && user.notificationsEnabled !== false) {
+        await notifyBot({ type: 'order_paid', telegramId: user.telegramId, orderId: order.id });
+        if (payloads.length) {
+          await notifyBot({ type: 'order_delivered', telegramId: user.telegramId, orderId: order.id, payloads });
+        }
       }
     } else if (status === 'cancelled' || status === 'refunded') {
       await releaseReservations(order._id);
       order.status = status;
       await order.save();
       const user = await UserModel.findById(order.userId);
-      if (user) await notifyBot({ type: 'order_cancelled', telegramId: user.telegramId, orderId: order.id });
+      if (user && user.notificationsEnabled !== false)
+        await notifyBot({ type: 'order_cancelled', telegramId: user.telegramId, orderId: order.id });
     } else {
       order.status = status as never;
       await order.save();

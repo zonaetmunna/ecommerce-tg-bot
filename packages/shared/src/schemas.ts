@@ -29,6 +29,7 @@ export const userSchema = z.object({
   languageCode: z.string().optional(),
   isPremium: z.boolean().default(false),
   isBanned: z.boolean().default(false),
+  notificationsEnabled: z.boolean().default(true),
   tonWallet: z.string().optional(),
   lastSeenAt: z.string().datetime().or(z.date()).optional(),
   ...timestamps,

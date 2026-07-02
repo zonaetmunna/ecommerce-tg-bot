@@ -68,7 +68,9 @@ adminRouter.post(
   validate(broadcastSchema),
   asyncHandler(async (req, res) => {
     const { text } = req.body as { text: string };
-    const users = await UserModel.find({ isBanned: false }).select('telegramId').lean();
+    const users = await UserModel.find({ isBanned: false, notificationsEnabled: { $ne: false } })
+      .select('telegramId')
+      .lean();
     const recipients = users.map((u) => u.telegramId);
     await notifyBot({ type: 'broadcast', text, recipients });
     res.json({ ok: true, recipients: recipients.length });

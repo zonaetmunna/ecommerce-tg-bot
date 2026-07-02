@@ -68,6 +68,13 @@ export const createOrderSchema = z.object({
 export type CheckoutItemDto = z.infer<typeof checkoutItemSchema>;
 export type CreateOrderDto = z.infer<typeof createOrderSchema>;
 
+/* ---------------- Profile (customer self-update) ---------------- */
+export const updateProfileSchema = z.object({
+  notificationsEnabled: z.boolean().optional(),
+  tonWallet: z.string().optional(),
+});
+export type UpdateProfileDto = z.infer<typeof updateProfileSchema>;
+
 /* ---------------- Tickets ---------------- */
 export const createTicketSchema = z.object({
   subject: z.string().min(1),
