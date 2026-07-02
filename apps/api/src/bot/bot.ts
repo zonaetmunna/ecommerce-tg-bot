@@ -4,11 +4,23 @@ import { env } from '../config/env.js';
 /** The Telegram bot runs in-process with the API. Null if no BOT_TOKEN is set. */
 export const bot = env.BOT_TOKEN ? new Bot(env.BOT_TOKEN) : null;
 
+/** Live mini app URL (Vercel). Used unless a valid MINIAPP_URL env override is set. */
+const PROD_MINIAPP_URL = 'https://ecommerce-tg-bot.vercel.app';
+
+function miniappBase(): string {
+  const u = env.MINIAPP_URL;
+  // Use the env value only if it's a real https URL (not the default/placeholder
+  // or a dead dev tunnel); otherwise fall back to the live production URL.
+  if (u && u.startsWith('https://') && !u.includes('example.com') && !u.includes('trycloudflare')) {
+    return u.replace(/\/$/, '');
+  }
+  return PROD_MINIAPP_URL;
+}
+
 /** Inline keyboard with the "Open Shop" WebApp button. */
 export function shopKeyboard(startParam?: string): InlineKeyboard {
-  const url = startParam
-    ? `${env.MINIAPP_URL}?startapp=${encodeURIComponent(startParam)}`
-    : env.MINIAPP_URL;
+  const base = miniappBase();
+  const url = startParam ? `${base}?startapp=${encodeURIComponent(startParam)}` : base;
   return new InlineKeyboard().webApp('🛒 Open Shop', url);
 }
 
