@@ -95,6 +95,34 @@ Add a free cron at <https://cron-job.org> pinging `https://ecommerce-tg-bot-api.
 
 ---
 
+## Part 4 — Updating the app (CI/CD)
+Everything auto-deploys on **`git push` to `main`** — no manual builds.
+
+**Live URLs**
+- Mini app → `https://ecommerce-tg-bot.vercel.app`
+- Admin → `https://ecommerce-tg-bot-admin.vercel.app`
+- API → `https://ecommerce-tg-bot-api-lmb8.onrender.com`
+
+**How it's wired**
+- **Backend (Render):** auto-deploys on push, limited by a `buildFilter` in `render.yaml` to `apps/api/**`, `packages/shared/**`, `render.yaml`, and the lockfiles.
+- **Frontends (Vercel):** the GitHub Action `.github/workflows/deploy-frontends.yml` builds + deploys both apps, triggered only by `apps/miniapp/**`, `apps/admin/**`, `packages/shared/**`. It needs one repo secret: **`VERCEL_TOKEN`** (Vercel → Account Settings → Tokens → add under GitHub → Settings → Secrets → Actions).
+
+**What each push redeploys**
+| You change | Frontend (Vercel) | Backend (Render) |
+|-----------|:-----------------:|:----------------:|
+| `apps/miniapp` or `apps/admin` | ✅ | ❌ |
+| `apps/api` | ❌ | ✅ |
+| `packages/shared` | ✅ | ✅ |
+| docs / README only | ❌ | ❌ |
+
+```bash
+git add -A && git commit -m "my change" && git push   # → only what changed deploys
+```
+
+**Manual redeploy (rarely needed):** Frontends → Actions tab → "Deploy frontends (Vercel)" → **Run workflow**. Backend → Render dashboard → **Manual Deploy**.
+
+---
+
 ## Notes
 - **Secrets** live only in each host's env settings + local `.env` files. Never committed (`.gitignore` covers them).
 - **Free tier sleeps:** the Render backend wakes on request (~30–60s) unless kept warm by the cron ping.
