@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Fallback theme values as "R G B" triplets. useTelegramTheme() overrides
+     these on <html> from the real Telegram theme params. */
+  :root {
+    --radius: 0.75rem;
+
+    --app-bg: 255 255 255;
+    --app-section-bg: 255 255 255;
+    --app-secondary-bg: 239 239 244;
+    --app-text: 17 17 17;
+    --app-hint: 138 138 142;
+    --app-link: 36 129 204;
+    --app-button: 36 129 204;
+    --app-button-text: 255 255 255;
+    --app-separator: 226 226 230;
+    --app-destructive: 255 59 48;
+  }
+
+  .dark {
+    --app-bg: 23 33 43;
+    --app-section-bg: 23 33 43;
+    --app-secondary-bg: 19 27 35;
+    --app-text: 255 255 255;
+    --app-hint: 122 139 153;
+    --app-link: 106 179 243;
+    --app-button: 50 145 235;
+    --app-button-text: 255 255 255;
+    --app-separator: 42 51 61;
+    --app-destructive: 255 99 99;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100vh;
+    min-height: var(--tg-viewport-stable-height, 100vh);
+  }
+
+  body {
+    margin: 0;
+    @apply bg-background text-foreground antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  /* bottom padding that clears the phone's home-indicator / safe area */
+  .pb-safe {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  }
+  .h-safe-bottom {
+    height: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* thin, unobtrusive scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgb(var(--app-hint) / 0.35);
+    border-radius: 200px;
+  }
+}

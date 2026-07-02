@@ -1,0 +1,24 @@
+{
+  "name": "zonaet",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zonaet — Telegram Mini App e-commerce for digital goods (TON payments)",
+  "type": "module",
+  "engines": {
+    "node": ">=20",
+    "pnpm": ">=9"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel -r dev",
+    "dev:api": "pnpm --filter @zonaet/api dev",
+    "dev:bot": "pnpm --filter @zonaet/bot dev",
+    "dev:miniapp": "pnpm --filter @zonaet/miniapp dev",
+    "dev:admin": "pnpm --filter @zonaet/admin dev",
+    "build": "pnpm -r build",
+    "build:shared": "pnpm --filter @zonaet/shared build",
+    "seed": "pnpm --filter @zonaet/api seed",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "packageManager": "pnpm@11.7.0"
+}
