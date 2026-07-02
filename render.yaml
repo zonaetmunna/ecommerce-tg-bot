@@ -7,9 +7,10 @@ services:
     plan: free
     region: oregon
     rootDir: apps/api
-    # Install pnpm via npm (avoids corepack signature errors); NODE_ENV=development
-    # forces dev-deps (TypeScript) to install for the build. Runtime start uses node directly.
-    buildCommand: npm install -g pnpm@11 && NODE_ENV=development pnpm install --no-frozen-lockfile && pnpm build
+    # Render provides pnpm automatically (via corepack). Don't install it (the
+    # system dir is read-only). NODE_ENV=development forces dev-deps (TypeScript)
+    # to install so the build can compile; runtime start uses node directly.
+    buildCommand: NODE_ENV=development pnpm install --no-frozen-lockfile && pnpm build
     startCommand: node dist/server.js
     healthCheckPath: /api/health
     autoDeploy: true
