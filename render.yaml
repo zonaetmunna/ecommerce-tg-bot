@@ -7,8 +7,10 @@ services:
     plan: free
     region: oregon
     rootDir: apps/api
-    buildCommand: corepack enable && pnpm install --no-frozen-lockfile && pnpm build
-    startCommand: pnpm start
+    # Install pnpm via npm (avoids corepack signature errors); NODE_ENV=development
+    # forces dev-deps (TypeScript) to install for the build. Runtime start uses node directly.
+    buildCommand: npm install -g pnpm@11 && NODE_ENV=development pnpm install --no-frozen-lockfile && pnpm build
+    startCommand: node dist/server.js
     healthCheckPath: /api/health
     autoDeploy: true
     envVars:
